@@ -1,10 +1,13 @@
 using System.Xml;
+using WebCamLib;
 
 namespace ImageProcessing
 {
     public partial class Form1 : Form
     {
         private Bitmap originalImage;
+        Device webcam;
+        private System.Windows.Forms.Timer webcamTimer;
         public Form1()
         {
             InitializeComponent();
@@ -29,24 +32,62 @@ namespace ImageProcessing
 
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
+                    if (webcamTimer != null)
+                    {
+                        webcamTimer.Stop();
+                        webcamTimer.Dispose();
+                        webcamTimer = null;
+                    }
+                    if (webcam != null)
+                    {
+                        webcam.Stop();
+                        webcam = null;
+                    }
+
+                    if (inputBox.Image != null)
+                        inputBox.Image.Dispose();
+
                     originalImage = new Bitmap(ofd.FileName);
                     inputBox.Image = originalImage;
                 }
+                
             }
+            
         }
 
         private void basicCopyToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (originalImage != null)
             {
-                Bitmap copiedImage = new Bitmap(originalImage);
-                outputBox.Image = copiedImage;
-                outputPlusBox.Image = null;
+                if (webcamTimer != null)
+                {
+                    webcamTimer.Tick -= WebcamTimer_BasicCopy;
+                    webcamTimer.Tick += WebcamTimer_BasicCopy;
+                }
+                else 
+                    basicCopy();
             }
             else
             {
                 MessageBox.Show("Hoy! Wakoy image i-copy", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        private void WebcamTimer_BasicCopy(object sender, EventArgs e)
+        {
+            basicCopy();
+        }
+
+        private void basicCopy()
+        {
+            Bitmap copiedImage = new Bitmap(originalImage);
+
+            if (outputBox.Image != null)
+                outputBox.Image.Dispose();
+
+            outputBox.Image = copiedImage;
+
+            outputPlusBox.Image = null;
         }
 
         private void greyscaleToolStripMenuItem_Click(object sender, EventArgs e)
@@ -318,7 +359,7 @@ namespace ImageProcessing
                 }
                 Color myGreen = Color.FromArgb(0, 255, 0);
                 int greyGreen = (myGreen.R + myGreen.G + myGreen.B) / 3;
-                int threshold = 120; 
+                int threshold = 120;
                 Bitmap imageA = new Bitmap(inputBox.Image);
                 Bitmap imageB = new Bitmap(outputPlusBox.Image);
                 Bitmap resultImage = new Bitmap(imageB.Width, imageB.Height);
@@ -361,7 +402,42 @@ namespace ImageProcessing
             {
                 MessageBox.Show("Hoy! Wakoy image i-subtract", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-            
+
+        }
+
+        private void useWebcamToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Device[] devices = DeviceManager.GetAllDevices();
+            MessageBox.Show("devices");
+            if (devices.Length > 0)
+            {
+                webcam = devices[0];
+                string list = string.Join("\n", devices.Select(d => d.Name));
+                MessageBox.Show("Devices:\n" + list);
+                
+            }
+            else
+                MessageBox.Show("Hoy! Wakay webcam", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            if (webcam != null)
+            {
+                MessageBox.Show("timer");
+                webcamTimer = new System.Windows.Forms.Timer();
+                webcamTimer.Interval = 100;
+                webcamTimer.Tick += (s, ev) => CaptureFrame();
+                webcamTimer.Start();
+            }
+        }
+        private void CaptureFrame()
+        {
+            webcam.Sendmessage();
+            IDataObject data = Clipboard.GetDataObject();
+            if (data != null && data.GetDataPresent(DataFormats.Bitmap))
+            {
+                Bitmap frame = (Bitmap)data.GetData(DataFormats.Bitmap);
+                inputBox.Image?.Dispose();
+                originalImage = (Bitmap)frame.Clone();
+                inputBox.Image = originalImage;
+            }
         }
     }
 }

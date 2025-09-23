@@ -45,6 +45,7 @@
             rGBHistogramoptionalToolStripMenuItem = new ToolStripMenuItem();
             greyscaleHistogramToolStripMenuItem = new ToolStripMenuItem();
             outputPlusBox = new PictureBox();
+            useWebcamToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)inputBox).BeginInit();
             ((System.ComponentModel.ISupportInitialize)outputBox).BeginInit();
             menuStrip1.SuspendLayout();
@@ -81,7 +82,7 @@
             // 
             // fileToolStripMenuItem
             // 
-            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { loadImageToolStripMenuItem, exitToolStripMenuItem });
+            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { loadImageToolStripMenuItem, exitToolStripMenuItem, useWebcamToolStripMenuItem });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(37, 20);
             fileToolStripMenuItem.Text = "File";
@@ -110,35 +111,35 @@
             // basicCopyToolStripMenuItem
             // 
             basicCopyToolStripMenuItem.Name = "basicCopyToolStripMenuItem";
-            basicCopyToolStripMenuItem.Size = new Size(180, 22);
+            basicCopyToolStripMenuItem.Size = new Size(154, 22);
             basicCopyToolStripMenuItem.Text = "Basic Copy";
             basicCopyToolStripMenuItem.Click += basicCopyToolStripMenuItem_Click;
             // 
             // greyscaleToolStripMenuItem
             // 
             greyscaleToolStripMenuItem.Name = "greyscaleToolStripMenuItem";
-            greyscaleToolStripMenuItem.Size = new Size(180, 22);
+            greyscaleToolStripMenuItem.Size = new Size(154, 22);
             greyscaleToolStripMenuItem.Text = "Greyscale";
             greyscaleToolStripMenuItem.Click += greyscaleToolStripMenuItem_Click;
             // 
             // colorInversionToolStripMenuItem
             // 
             colorInversionToolStripMenuItem.Name = "colorInversionToolStripMenuItem";
-            colorInversionToolStripMenuItem.Size = new Size(180, 22);
+            colorInversionToolStripMenuItem.Size = new Size(154, 22);
             colorInversionToolStripMenuItem.Text = "Color Inversion";
             colorInversionToolStripMenuItem.Click += colorInversionToolStripMenuItem_Click;
             // 
             // sepiaToolStripMenuItem
             // 
             sepiaToolStripMenuItem.Name = "sepiaToolStripMenuItem";
-            sepiaToolStripMenuItem.Size = new Size(180, 22);
+            sepiaToolStripMenuItem.Size = new Size(154, 22);
             sepiaToolStripMenuItem.Text = "Sepia";
             sepiaToolStripMenuItem.Click += sepiaToolStripMenuItem_Click;
             // 
             // subtractionToolStripMenuItem
             // 
             subtractionToolStripMenuItem.Name = "subtractionToolStripMenuItem";
-            subtractionToolStripMenuItem.Size = new Size(180, 22);
+            subtractionToolStripMenuItem.Size = new Size(154, 22);
             subtractionToolStripMenuItem.Text = "Subtraction";
             subtractionToolStripMenuItem.Click += subtractionToolStripMenuItem_Click;
             // 
@@ -181,6 +182,13 @@
             outputPlusBox.TabStop = false;
             outputPlusBox.Click += pictureBox1_Click_1;
             // 
+            // useWebcamToolStripMenuItem
+            // 
+            useWebcamToolStripMenuItem.Name = "useWebcamToolStripMenuItem";
+            useWebcamToolStripMenuItem.Size = new Size(180, 22);
+            useWebcamToolStripMenuItem.Text = "Use Webcam";
+            useWebcamToolStripMenuItem.Click += useWebcamToolStripMenuItem_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -221,5 +229,6 @@
         private ToolStripMenuItem sepiaToolStripMenuItem;
         private ToolStripMenuItem subtractionToolStripMenuItem;
         private PictureBox outputPlusBox;
+        private ToolStripMenuItem useWebcamToolStripMenuItem;
     }
 }
