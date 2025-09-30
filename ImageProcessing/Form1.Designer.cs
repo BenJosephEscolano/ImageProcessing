@@ -34,6 +34,7 @@
             fileToolStripMenuItem = new ToolStripMenuItem();
             loadImageToolStripMenuItem = new ToolStripMenuItem();
             exitToolStripMenuItem = new ToolStripMenuItem();
+            useWebcamToolStripMenuItem = new ToolStripMenuItem();
             editToolStripMenuItem = new ToolStripMenuItem();
             basicCopyToolStripMenuItem = new ToolStripMenuItem();
             greyscaleToolStripMenuItem = new ToolStripMenuItem();
@@ -44,8 +45,19 @@
             histogramToolStripMenuItem = new ToolStripMenuItem();
             rGBHistogramoptionalToolStripMenuItem = new ToolStripMenuItem();
             greyscaleHistogramToolStripMenuItem = new ToolStripMenuItem();
+            filterToolStripMenuItem = new ToolStripMenuItem();
+            smoothToolStripMenuItem = new ToolStripMenuItem();
+            gaussianBlurToolStripMenuItem = new ToolStripMenuItem();
+            sharpenToolStripMenuItem = new ToolStripMenuItem();
+            meanRemovalToolStripMenuItem = new ToolStripMenuItem();
+            embossingToolStripMenuItem = new ToolStripMenuItem();
+            laplascianToolStripMenuItem = new ToolStripMenuItem();
+            horzintalVerticalToolStripMenuItem = new ToolStripMenuItem();
+            allDirectionsToolStripMenuItem = new ToolStripMenuItem();
+            lossyToolStripMenuItem = new ToolStripMenuItem();
+            horizontalOnlyToolStripMenuItem = new ToolStripMenuItem();
+            verticalOnlyToolStripMenuItem = new ToolStripMenuItem();
             outputPlusBox = new PictureBox();
-            useWebcamToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)inputBox).BeginInit();
             ((System.ComponentModel.ISupportInitialize)outputBox).BeginInit();
             menuStrip1.SuspendLayout();
@@ -73,7 +85,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem, editToolStripMenuItem, viewToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem, editToolStripMenuItem, viewToolStripMenuItem, filterToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1009, 24);
@@ -90,16 +102,23 @@
             // loadImageToolStripMenuItem
             // 
             loadImageToolStripMenuItem.Name = "loadImageToolStripMenuItem";
-            loadImageToolStripMenuItem.Size = new Size(180, 22);
+            loadImageToolStripMenuItem.Size = new Size(143, 22);
             loadImageToolStripMenuItem.Text = "Load Image";
             loadImageToolStripMenuItem.Click += loadImageToolStripMenuItem_Click;
             // 
             // exitToolStripMenuItem
             // 
             exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.Size = new Size(180, 22);
+            exitToolStripMenuItem.Size = new Size(143, 22);
             exitToolStripMenuItem.Text = "Save Image";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
+            // 
+            // useWebcamToolStripMenuItem
+            // 
+            useWebcamToolStripMenuItem.Name = "useWebcamToolStripMenuItem";
+            useWebcamToolStripMenuItem.Size = new Size(143, 22);
+            useWebcamToolStripMenuItem.Text = "Use Webcam";
+            useWebcamToolStripMenuItem.Click += useWebcamToolStripMenuItem_Click;
             // 
             // editToolStripMenuItem
             // 
@@ -172,6 +191,90 @@
             greyscaleHistogramToolStripMenuItem.Text = "Greyscale Histogram";
             greyscaleHistogramToolStripMenuItem.Click += greyscaleHistogramToolStripMenuItem_Click;
             // 
+            // filterToolStripMenuItem
+            // 
+            filterToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { smoothToolStripMenuItem, gaussianBlurToolStripMenuItem, sharpenToolStripMenuItem, meanRemovalToolStripMenuItem, embossingToolStripMenuItem });
+            filterToolStripMenuItem.Name = "filterToolStripMenuItem";
+            filterToolStripMenuItem.Size = new Size(45, 20);
+            filterToolStripMenuItem.Text = "Filter";
+            // 
+            // smoothToolStripMenuItem
+            // 
+            smoothToolStripMenuItem.Name = "smoothToolStripMenuItem";
+            smoothToolStripMenuItem.Size = new Size(180, 22);
+            smoothToolStripMenuItem.Text = "Smooth";
+            smoothToolStripMenuItem.Click += smoothToolStripMenuItem_Click;
+            // 
+            // gaussianBlurToolStripMenuItem
+            // 
+            gaussianBlurToolStripMenuItem.Name = "gaussianBlurToolStripMenuItem";
+            gaussianBlurToolStripMenuItem.Size = new Size(180, 22);
+            gaussianBlurToolStripMenuItem.Text = "Gaussian Blur";
+            gaussianBlurToolStripMenuItem.Click += gaussianBlurToolStripMenuItem_Click;
+            // 
+            // sharpenToolStripMenuItem
+            // 
+            sharpenToolStripMenuItem.Name = "sharpenToolStripMenuItem";
+            sharpenToolStripMenuItem.Size = new Size(180, 22);
+            sharpenToolStripMenuItem.Text = "Sharpen";
+            sharpenToolStripMenuItem.Click += sharpenToolStripMenuItem_Click;
+            // 
+            // meanRemovalToolStripMenuItem
+            // 
+            meanRemovalToolStripMenuItem.Name = "meanRemovalToolStripMenuItem";
+            meanRemovalToolStripMenuItem.Size = new Size(180, 22);
+            meanRemovalToolStripMenuItem.Text = "Mean Removal";
+            meanRemovalToolStripMenuItem.Click += meanRemovalToolStripMenuItem_Click;
+            // 
+            // embossingToolStripMenuItem
+            // 
+            embossingToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { laplascianToolStripMenuItem, horzintalVerticalToolStripMenuItem, allDirectionsToolStripMenuItem, lossyToolStripMenuItem, horizontalOnlyToolStripMenuItem, verticalOnlyToolStripMenuItem });
+            embossingToolStripMenuItem.Name = "embossingToolStripMenuItem";
+            embossingToolStripMenuItem.Size = new Size(180, 22);
+            embossingToolStripMenuItem.Text = "Embossing";
+            // 
+            // laplascianToolStripMenuItem
+            // 
+            laplascianToolStripMenuItem.Name = "laplascianToolStripMenuItem";
+            laplascianToolStripMenuItem.Size = new Size(180, 22);
+            laplascianToolStripMenuItem.Text = "Laplascian";
+            laplascianToolStripMenuItem.Click += laplascianToolStripMenuItem_Click;
+            // 
+            // horzintalVerticalToolStripMenuItem
+            // 
+            horzintalVerticalToolStripMenuItem.Name = "horzintalVerticalToolStripMenuItem";
+            horzintalVerticalToolStripMenuItem.Size = new Size(180, 22);
+            horzintalVerticalToolStripMenuItem.Text = "Horzintal/Vertical";
+            horzintalVerticalToolStripMenuItem.Click += horzintalVerticalToolStripMenuItem_Click;
+            // 
+            // allDirectionsToolStripMenuItem
+            // 
+            allDirectionsToolStripMenuItem.Name = "allDirectionsToolStripMenuItem";
+            allDirectionsToolStripMenuItem.Size = new Size(180, 22);
+            allDirectionsToolStripMenuItem.Text = "All Directions";
+            allDirectionsToolStripMenuItem.Click += allDirectionsToolStripMenuItem_Click;
+            // 
+            // lossyToolStripMenuItem
+            // 
+            lossyToolStripMenuItem.Name = "lossyToolStripMenuItem";
+            lossyToolStripMenuItem.Size = new Size(180, 22);
+            lossyToolStripMenuItem.Text = "Lossy";
+            lossyToolStripMenuItem.Click += lossyToolStripMenuItem_Click;
+            // 
+            // horizontalOnlyToolStripMenuItem
+            // 
+            horizontalOnlyToolStripMenuItem.Name = "horizontalOnlyToolStripMenuItem";
+            horizontalOnlyToolStripMenuItem.Size = new Size(180, 22);
+            horizontalOnlyToolStripMenuItem.Text = "Horizontal Only";
+            horizontalOnlyToolStripMenuItem.Click += horizontalOnlyToolStripMenuItem_Click;
+            // 
+            // verticalOnlyToolStripMenuItem
+            // 
+            verticalOnlyToolStripMenuItem.Name = "verticalOnlyToolStripMenuItem";
+            verticalOnlyToolStripMenuItem.Size = new Size(180, 22);
+            verticalOnlyToolStripMenuItem.Text = "Vertical Only";
+            verticalOnlyToolStripMenuItem.Click += verticalOnlyToolStripMenuItem_Click;
+            // 
             // outputPlusBox
             // 
             outputPlusBox.Location = new Point(368, 44);
@@ -181,13 +284,6 @@
             outputPlusBox.TabIndex = 3;
             outputPlusBox.TabStop = false;
             outputPlusBox.Click += pictureBox1_Click_1;
-            // 
-            // useWebcamToolStripMenuItem
-            // 
-            useWebcamToolStripMenuItem.Name = "useWebcamToolStripMenuItem";
-            useWebcamToolStripMenuItem.Size = new Size(180, 22);
-            useWebcamToolStripMenuItem.Text = "Use Webcam";
-            useWebcamToolStripMenuItem.Click += useWebcamToolStripMenuItem_Click;
             // 
             // Form1
             // 
@@ -230,5 +326,17 @@
         private ToolStripMenuItem subtractionToolStripMenuItem;
         private PictureBox outputPlusBox;
         private ToolStripMenuItem useWebcamToolStripMenuItem;
+        private ToolStripMenuItem filterToolStripMenuItem;
+        private ToolStripMenuItem gaussianBlurToolStripMenuItem;
+        private ToolStripMenuItem sharpenToolStripMenuItem;
+        private ToolStripMenuItem meanRemovalToolStripMenuItem;
+        private ToolStripMenuItem embossingToolStripMenuItem;
+        private ToolStripMenuItem laplascianToolStripMenuItem;
+        private ToolStripMenuItem horzintalVerticalToolStripMenuItem;
+        private ToolStripMenuItem allDirectionsToolStripMenuItem;
+        private ToolStripMenuItem lossyToolStripMenuItem;
+        private ToolStripMenuItem horizontalOnlyToolStripMenuItem;
+        private ToolStripMenuItem verticalOnlyToolStripMenuItem;
+        private ToolStripMenuItem smoothToolStripMenuItem;
     }
 }

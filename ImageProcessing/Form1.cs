@@ -50,9 +50,9 @@ namespace ImageProcessing
                     originalImage = new Bitmap(ofd.FileName);
                     inputBox.Image = originalImage;
                 }
-                
+
             }
-            
+
         }
 
         private void basicCopyToolStripMenuItem_Click(object sender, EventArgs e)
@@ -64,7 +64,7 @@ namespace ImageProcessing
                     webcamTimer.Tick -= WebcamTimer_BasicCopy;
                     webcamTimer.Tick += WebcamTimer_BasicCopy;
                 }
-                else 
+                else
                     basicCopy();
             }
             else
@@ -414,7 +414,7 @@ namespace ImageProcessing
                 webcam = devices[0];
                 string list = string.Join("\n", devices.Select(d => d.Name));
                 MessageBox.Show("Devices:\n" + list);
-                
+
             }
             else
                 MessageBox.Show("Hoy! Wakay webcam", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -437,6 +437,202 @@ namespace ImageProcessing
                 inputBox.Image?.Dispose();
                 originalImage = (Bitmap)frame.Clone();
                 inputBox.Image = originalImage;
+            }
+        }
+
+        private void gaussianBlurToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (originalImage != null)
+            {
+                Bitmap copiedImage = new Bitmap(originalImage);
+
+                if (outputBox.Image != null)
+                    outputBox.Image.Dispose();
+                BitmapFilter.Blur(copiedImage);
+                outputBox.Image = copiedImage;
+
+                outputPlusBox.Image = null;
+            }
+            else
+            {
+                MessageBox.Show("Hoy! Wakoy image i-blur", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void smoothToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (originalImage != null)
+            {
+                Bitmap copiedImage = new Bitmap(originalImage);
+
+                if (outputBox.Image != null)
+                    outputBox.Image.Dispose();
+                BitmapFilter.Smooth(copiedImage);
+                outputBox.Image = copiedImage;
+
+                outputPlusBox.Image = null;
+            }
+            else
+            {
+                MessageBox.Show("Hoy! Wakoy image i-smooth", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
+        }
+
+        private void sharpenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (originalImage != null)
+            {
+                Bitmap copiedImage = new Bitmap(originalImage);
+
+                if (outputBox.Image != null)
+                    outputBox.Image.Dispose();
+                BitmapFilter.Sharpen(copiedImage);
+                outputBox.Image = copiedImage;
+
+                outputPlusBox.Image = null;
+            }
+            else
+            {
+                MessageBox.Show("Hoy! Wakoy image i-sharp", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void meanRemovalToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (originalImage != null)
+            {
+                Bitmap copiedImage = new Bitmap(originalImage);
+
+                if (outputBox.Image != null)
+                    outputBox.Image.Dispose();
+                BitmapFilter.Mean(copiedImage);
+                outputBox.Image = copiedImage;
+
+                outputPlusBox.Image = null;
+            }
+            else
+            {
+                MessageBox.Show("Hoy! Wakoy image i-mean", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void smoothToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void laplascianToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (originalImage != null)
+            {
+                Bitmap copiedImage = new Bitmap(originalImage);
+
+                if (outputBox.Image != null)
+                    outputBox.Image.Dispose();
+                BitmapFilter.EmbossingL(copiedImage);
+                outputBox.Image = copiedImage;
+
+                outputPlusBox.Image = null;
+            }
+            else
+            {
+                MessageBox.Show("Hoy! Wakoy image i-emboss", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void horzintalVerticalToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (originalImage != null)
+            {
+                Bitmap copiedImage = new Bitmap(originalImage);
+
+                if (outputBox.Image != null)
+                    outputBox.Image.Dispose();
+                BitmapFilter.EmbossingHV(copiedImage);
+                outputBox.Image = copiedImage;
+
+                outputPlusBox.Image = null;
+            }
+            else
+            {
+                MessageBox.Show("Hoy! Wakoy image i-emboss", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void allDirectionsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (originalImage != null)
+            {
+                Bitmap copiedImage = new Bitmap(originalImage);
+
+                if (outputBox.Image != null)
+                    outputBox.Image.Dispose();
+                BitmapFilter.EmbossingAll(copiedImage);
+                outputBox.Image = copiedImage;
+
+                outputPlusBox.Image = null;
+            }
+            else
+            {
+                MessageBox.Show("Hoy! Wakoy image i-emboss", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void lossyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (originalImage != null)
+            {
+                Bitmap copiedImage = new Bitmap(originalImage);
+
+                if (outputBox.Image != null)
+                    outputBox.Image.Dispose();
+                BitmapFilter.EmbossingLossy(copiedImage);
+                outputBox.Image = copiedImage;
+
+                outputPlusBox.Image = null;
+            }
+            else
+            {
+                MessageBox.Show("Hoy! Wakoy image i-emboss", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void horizontalOnlyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (originalImage != null)
+            {
+                Bitmap copiedImage = new Bitmap(originalImage);
+
+                if (outputBox.Image != null)
+                    outputBox.Image.Dispose();
+                BitmapFilter.EmbossingHorizontal(copiedImage);
+                outputBox.Image = copiedImage;
+
+                outputPlusBox.Image = null;
+            }
+            else
+            {
+                MessageBox.Show("Hoy! Wakoy image i-emboss", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void verticalOnlyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (originalImage != null)
+            {
+                Bitmap copiedImage = new Bitmap(originalImage);
+
+                if (outputBox.Image != null)
+                    outputBox.Image.Dispose();
+                BitmapFilter.EmbossingVertical(copiedImage);
+                outputBox.Image = copiedImage;
+
+                outputPlusBox.Image = null;
+            }
+            else
+            {
+                MessageBox.Show("Hoy! Wakoy image i-emboss", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
     }
